@@ -2,6 +2,7 @@
 extends Node3D
 
 @onready var points_node: Node3D = $Points
+@onready var camera_pivot: Node3D = $CameraPivot
 
 # How far apart do things "want" to be? If they are farther, gravity increases as the square of
 # the distance above D.  If they are less, repulsion increases as the square as they get closer.
@@ -14,6 +15,9 @@ const drag := .05
 func _ready():
 	for point: Point in points:
 		print(point.name)
+		
+func _process(delta: float) -> void:
+	camera_pivot.rotate_y(TAU / 8 * delta)
 		
 func _physics_process(delta: float):
 	adjust_springs(delta)

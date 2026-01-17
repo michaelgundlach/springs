@@ -8,18 +8,66 @@ extends Node3D
 var mesh_instance: MeshInstance3D
 var immediate_mesh: ImmediateMesh
 
+# UI variables
+var count_label: Label
+var ui_panel: PanelContainer
+
 # Physics Constants
-const D: float = 12.0
-const drag := .05
+const D: float = 9.0
+const drag := .02
+const min_speed: float = .3
+const max_added_speed: float = 10.0
 
 # Color Constants
-const COLOR_SENSITIVITY: float = 4.0 # Distance from D where color becomes 100% intense
+const COLOR_SENSITIVITY: float = 4.0 
 
 @onready var point_scene = load("res://point.tscn")
 @onready var points: Array = get_tree().get_nodes_in_group("points")
 
 func _ready():
 	setup_mesh()
+	setup_ui()
+
+func setup_ui():
+	var canvas = get_node_or_null("UIOverlay")
+	if not canvas:
+		canvas = CanvasLayer.new()
+		canvas.name = "UIOverlay"
+		add_child(canvas)
+	
+	ui_panel = canvas.get_node_or_null("UIPanel")
+	if not ui_panel:
+		ui_panel = PanelContainer.new()
+		ui_panel.name = "UIPanel"
+		canvas.add_child(ui_panel)
+		
+		# Position the panel in the top right with some padding
+		ui_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 30)
+		ui_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		
+		# Create a sleek dark semi-transparent style
+		var style = StyleBoxFlat.new()
+		style.bg_color = Color(0, 0, 0, 0.4) # Transparent black
+		style.set_corner_radius_all(15)
+		style.set_content_margin_all(20)
+		style.shadow_color = Color(0, 0, 0, 0.3)
+		style.shadow_size = 10
+		ui_panel.add_theme_stylebox_override("panel", style)
+
+	count_label = ui_panel.get_node_or_null("CountLabel")
+	if not count_label:
+		count_label = Label.new()
+		count_label.name = "CountLabel"
+		ui_panel.add_child(count_label)
+		
+		# Big, bold display font settings
+		count_label.add_theme_font_size_override("font_size", 72*8)
+		count_label.add_theme_color_override("font_color", Color.WHITE)
+		count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		
+		# Adding a subtle glow/outline for that "premium" look
+		count_label.add_theme_color_override("font_outline_color", Color(1, 1, 1, 0.2))
+		count_label.add_theme_constant_override("outline_size", 4)
 
 func setup_mesh():
 	mesh_instance = get_node_or_null("WireframeMesh")
@@ -40,6 +88,10 @@ func setup_mesh():
 func _process(delta: float) -> void:
 	if camera_pivot:
 		camera_pivot.rotate_y(TAU / 8 * delta)
+	
+	if count_label:
+		# Using a cleaner format for the display
+		count_label.text = str(points.size())
 		
 func _physics_process(delta: float):
 	if not immediate_mesh:
@@ -77,16 +129,12 @@ func draw_lines():
 			var diff = dist - D
 			var line_color = Color.WHITE
 			
-			# Calculate intensity (0.0 to 1.0) based on how far from D we are
-			# Using a power of 0.5 makes the color pop in very quickly
 			var intensity = clamp(abs(diff) / COLOR_SENSITIVITY, 0.0, 1.0)
 			intensity = pow(intensity, 0.7) 
 
 			if diff > 0: # Tension (Red)
-				# Fade Green and Blue out to leave only Red
 				line_color = Color(1.0, 1.0 - intensity, 1.0 - intensity)
 			else: # Compression (Blue)
-				# Fade Red and Green out to leave only Blue
 				line_color = Color(1.0 - intensity, 1.0 - intensity, 1.0)
 			
 			immediate_mesh.surface_set_color(line_color)
@@ -98,7 +146,6 @@ func draw_lines():
 	immediate_mesh.surface_end()
 	
 func maybe_add_a_point():
-	const min_speed: float = 0.1
 	
 	if points.is_empty():
 		add_a_point()
@@ -115,16 +162,20 @@ func maybe_add_a_point():
 		
 func add_a_point() -> void:
 	var p: Point = point_scene.instantiate()
-	var max_starting_speed: float = 10.0
-	p.velocity = Vector3(
-		randf_range(-max_starting_speed, max_starting_speed),
-		randf_range(-max_starting_speed, max_starting_speed),
-		randf_range(-max_starting_speed, max_starting_speed)
-	)
 	points_node.add_child(p)
 	points.append(p)
 	p.move_to_random_position()
+	$Boink.play()
+	apply_random_velocity_to_all_points()
 	print("Added %s" % p.name)
+	
+func apply_random_velocity_to_all_points():
+	for point: Point in points:
+		point.velocity += Vector3(
+			randf_range(-max_added_speed, max_added_speed),
+			randf_range(-max_added_speed, max_added_speed),
+			randf_range(-max_added_speed, max_added_speed),
+		)
 	
 func adjust_springs(delta: float):
 	for point1: Point in points:

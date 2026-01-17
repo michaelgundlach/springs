@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://dcgau6o1bsol7"]
+[gd_scene load_steps=4 format=3 uid="uid://dcgau6o1bsol7"]
 
 [ext_resource type="PackedScene" uid="uid://67jhayp3r0hs" path="res://point.tscn" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://c1h8cojip5aj3" path="res://world.gd" id="1_fj7yv"]
+[ext_resource type="AudioStream" uid="uid://f5vq2rkaxt2x" path="res://bonk.mp3" id="4_036b0"]
 
 [node name="World" type="Node3D"]
 script = ExtResource("1_fj7yv")
@@ -19,3 +20,7 @@ transform = Transform3D(1, 0, 0, 0, -0.026456054, 0.99965, 0, -0.99965, -0.02645
 transform = Transform3D(1, 0, 0, 0, 0.98859674, -0.15058796, 0, 0.15058796, 0.98859674, 0, 0, 25)
 
 [node name="WireframeMesh" type="MeshInstance3D" parent="."]
+
+[node name="Boink" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_036b0")
+volume_db = -12.409

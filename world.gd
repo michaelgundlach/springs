@@ -1,11 +1,14 @@
 @tool
 extends Node3D
 
+@onready var points_node: Node3D = $Points
+
 # How far apart do things "want" to be? If they are farther, gravity increases as the square of
 # the distance above D.  If they are less, repulsion increases as the square as they get closer.
 const D: float = 12.0
-const drag := .01
+const drag := .05
 
+@onready var point_scene = load("res://point.tscn")
 @onready var points: Array = get_tree().get_nodes_in_group("points")
 
 func _ready():
@@ -15,11 +18,40 @@ func _ready():
 func _physics_process(delta: float):
 	adjust_springs(delta)
 	update_positions(delta)
+	if not Engine.is_editor_hint():
+		maybe_add_a_point()
 	
 func update_positions(delta: float):
 	for point: Point in points:
 		point.velocity *= (1.0 - drag)
 		point.position += point.velocity * delta
+	
+func maybe_add_a_point():
+	const min_speed: float = 0.1
+	
+	if points.is_empty():
+		add_a_point()
+		return
+		
+	var total_speed := 0.0
+	for point: Point in points:
+		total_speed += point.velocity.length()
+	total_speed /= points.size()
+	if total_speed < min_speed:
+		add_a_point()
+		return
+		
+func add_a_point() -> void:
+	var p: Point = point_scene.instantiate()
+	var max_starting_speed: float = 10.0
+	p.velocity = Vector3(randf_range(max_starting_speed * -1, max_starting_speed),
+						randf_range(max_starting_speed * -1, max_starting_speed),
+						randf_range(max_starting_speed * -1, max_starting_speed))
+	points_node.add_child(p)
+	points.append(p)
+	p.move_to_random_position()
+	print("Added %s" % p.name)
+	
 	
 # Find every pair of points and update their positions based on distance (let
 # the spring do its thing)

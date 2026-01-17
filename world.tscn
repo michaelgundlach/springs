@@ -7,67 +7,12 @@
 script = ExtResource("1_fj7yv")
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(0.8018278, 0, -0.59755516, 0, 1, 0, 0.59755516, 0, 0.8018278, -3.0817585, 4.214889, 10.422147)
-
-[node name="Point" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.969128, -3.0738773, 0.7487855)
-
-[node name="Point13" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.708022, 9.865213, 4.003616)
-
-[node name="Point14" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3432536, -1.3006183, 0.5245798)
-
-[node name="Point15" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05544, 9.254018, 9.000251)
-
-[node name="Point16" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4685926, 6.2419453, -4.121763)
-
-[node name="Point17" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.232869, -7.956297, -5.740826)
-
-[node name="Point18" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.782023, 3.1546385, 1.8534001)
-
-[node name="Point19" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7172465, -6.2031865, 8.241074)
-
-[node name="Point20" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.628875, -5.4026947, 8.389038)
-
-[node name="Point10" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2634745, 8.561247, 6.9952683)
-
-[node name="Point11" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4364696, -0.16130625, 2.325412)
-
-[node name="Point12" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.214754, -7.508506, 4.6186495)
-
-[node name="Point2" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8927143, 8.699984, -1.369685)
-
-[node name="Point3" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1022873, -6.3928533, 2.5015543)
-
-[node name="Point4" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.150272, 4.2362156, -4.8894367)
-
-[node name="Point5" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.888302, -4.7841015, -5.1531634)
-
-[node name="Point6" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30114818, -3.3985388, -6.141129)
-
-[node name="Point7" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1899624, 7.2343345, 1.551159)
-
-[node name="Point8" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1888475, -8.521984, 9.02408)
-
-[node name="Point9" parent="." instance=ExtResource("1_f3sb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.660185, 8.436276, -1.1054857)
+transform = Transform3D(0.98550576, 0, -0.16964187, 0.037696492, 0.97499835, 0.21899143, 0.16540052, -0.22221223, 0.9608665, 0.36107922, 4.214889, 23.748049)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -0.026456054, 0.99965, 0, -0.99965, -0.026456054, 0, 14.297114, 0)
+
+[node name="Points" type="Node3D" parent="."]
+
+[node name="Point" parent="Points" instance=ExtResource("1_f3sb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.28602, -2.0128663, 5.714094)

@@ -2,15 +2,17 @@
 extends Node3D
 
 # --- Constants ---
-const D: float = 12.0              # Target distance between points
-const DRAG: float = 0.05           # Air resistance
-const MAX_POINTS: int = 101        # Points allowed before explosion
-const COLOR_SENSITIVITY: float = 4.0 
+const D: float = 12.0               # Target distance between points
+const DRAG: float = 0.02            # Air resistance
+const MAX_POINTS: int = 101         # Points allowed before explosion
+const COLOR_SENSITIVITY: float = 4.0
 
-const BLAST_FORCE: float = 100.0   # How hard points fly away
-const EXPLOSION_DELAY: float = 2.0 # Time spent flying at high speed
-const FADE_DURATION: float = 2.0   # Time spent fading out
-const MIN_SETTLE_SPEED: float = 0.2 # Speed threshold to add a new point
+const WIGGLE: float = 0.0          # How hard points wiggle when new one added
+const NEW_WIGGLE: float = 10.0      # How hard the new point wiggles when added
+const BLAST_FORCE: float = 100.0    # How hard points fly away
+const EXPLOSION_DELAY: float = 2.0  # Time spent flying at high speed
+const FADE_DURATION: float = 2.0    # Time spent fading out
+const MIN_SETTLE_SPEED: float = 0.1 # Speed threshold to add a new point
 
 # --- Nodes & Resources ---
 @onready var points_node: Node3D = $Points
@@ -187,11 +189,12 @@ func maybe_add_a_point():
 
 func add_a_point() -> void:
 	var p: Point = point_scene.instantiate()
-	var spd: float = 10.0
-	p.velocity = Vector3(randf_range(-spd, spd), randf_range(-spd, spd), randf_range(-spd, spd))
 	points_node.add_child(p)
 	points.append(p)
 	p.move_to_random_position()
+	for point: Point in points:
+		var spd := WIGGLE if point != p else NEW_WIGGLE
+		point.velocity += Vector3(randf_range(-spd, spd), randf_range(-spd, spd), randf_range(-spd, spd))
 
 func adjust_springs(delta: float):
 	for point1: Point in points:
